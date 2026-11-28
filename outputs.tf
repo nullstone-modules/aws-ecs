@@ -37,3 +37,8 @@ output "executions_log_group_name" {
   value       = aws_cloudwatch_log_group.executions.name
   description = "string ||| Name of the CloudWatch log group holding ECS task state-change events for this cluster."
 }
+
+output "container_insights_enabled" {
+  value       = var.enable_container_insights
+  description = "bool ||| Whether CloudWatch Container Insights is enabled on this cluster. Apps use this to decide which CloudWatch metrics namespace to chart from."
+}
