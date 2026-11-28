@@ -73,6 +73,13 @@ Two symptoms and their causes:
 - `managed_draining = "ENABLED"` on the capacity provider is what makes drains graceful.
   `managed_termination_protection` alone will hard-kill tasks during a refresh.
 
+## Container Insights
+
+CloudWatch Container Insights is on by default (`enable_container_insights = true`). It publishes per-service CPU, memory,
+network, and storage metrics to the `ECS/ContainerInsights` namespace, billed as CloudWatch custom metrics (roughly 15 per
+service plus cluster-level metrics). Set it to `false` to stop the charge. The cluster exports `container_insights_enabled`;
+apps in the cluster read it to decide whether to chart from `ECS/ContainerInsights` or the free `AWS/ECS` metrics.
+
 ## Task execution history
 
 EventBridge copies every ECS task state change for the cluster into the `<cluster>-executions` log group

@@ -125,3 +125,15 @@ EOF
     error_message = "executions_retention_in_days must be at least 1 day"
   }
 }
+
+variable "enable_container_insights" {
+  type        = bool
+  default     = true
+  description = <<EOF2
+Enables CloudWatch Container Insights on the cluster.
+Container Insights publishes per-service CPU, memory, network, and storage metrics to the `ECS/ContainerInsights` namespace.
+These are billed as CloudWatch custom metrics (roughly 15 metrics per service plus cluster-level metrics).
+Apps in this cluster read this output to decide which CloudWatch metrics to chart.
+Disabling it stops the charge; apps fall back to the free `AWS/ECS` metrics where they can.
+EOF2
+}

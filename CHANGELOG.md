@@ -1,3 +1,7 @@
+# 0.5.0 (Nov 28, 2026)
+* Added `enable_container_insights` (default `true`) to turn CloudWatch Container Insights on or off for the cluster.
+* Added output `container_insights_enabled` so apps in the cluster can pick the CloudWatch metrics namespace to chart from.
+
 # 0.4.0 (Oct 14, 2026)
 * Recorded ECS task state-change events for the cluster in a `<cluster>-executions` CloudWatch log group so Nullstone can show task-app execution history past ECS's one-hour retention.
 * Added `executions_retention_in_days` (default 30) and output `executions_log_group_name`.
